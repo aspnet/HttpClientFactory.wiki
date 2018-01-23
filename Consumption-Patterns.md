@@ -84,6 +84,9 @@ NOTE: The factory will re-create a `HttpMessageHandler` periodically, so you may
 
 #### Using Typed Clients
 Typed Clients give you the same capabilities as named clients without strings as keys, giving you intellisense and compiler help. They also provide a single location to configure and interact with a particular `HttpClient`. For example, a single typed client might be used for a single backend endpoint and encapsulate all logic dealing with that endpoint. In this example we only moved configuration into the type, but we could also have methods with behaviour and not actually expose the `HttpClient` if we want all access to go through this type. There is an example of this later in this document.
+
+Not everyone will want or be able to move configuration like this to the constructor of their Typed Client. It's shown here as an example of something that could be done, rather than a hard recommendation.
+
 ##### Registration
 ###### Startup.cs
 ```csharp
