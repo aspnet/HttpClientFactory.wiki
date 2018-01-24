@@ -5,7 +5,10 @@ After some discussion on the community standup, I spent some time trying to test
 ## TLDR
 
 Here's a summary of my key findings.
+
 ![image](https://user-images.githubusercontent.com/1430011/35354664-970e486e-00ff-11e8-9c0a-92cdd86f24f7.png)
+
+
 
 **Guidance:**
 1. If you are on full framework (net4x) you might as well use the `ServicePointManager` scheme and disable handler rotation. Even after doing this, updates are slow.
