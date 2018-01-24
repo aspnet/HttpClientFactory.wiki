@@ -2,6 +2,18 @@
 
 After some discussion on the community standup, I spent some time trying to test the claims I've heard about `HttpClient` and DNS. I designed an experiment using my network setup at home and ran through it using my Windows desktop and OSX laptop.
 
+## TLDR
+
+Here's a summary of my key findings.
+![image](https://user-images.githubusercontent.com/1430011/35354664-970e486e-00ff-11e8-9c0a-92cdd86f24f7.png)
+
+**Guidance:**
+1. If you are on full framework (net4x) you might as well use the `ServicePointManager` scheme and disable handler rotation. Even after doing this, updates are slow.
+2. If you are on netcoreapp2.1 and Windows you need to use handler rotation.
+3. If you are on netcoreapp2.1 and OSX/Linux, you need to use handler rotation and you need to use the new managed handler. 
+
+It's possible that the behavior I saw with the cURL handler on OSX is just a bug in latest bits. I didn't test 2.0 yet.
+
 ## The Experiment
 
 My goal was to set up a controller environment where I could cause DNS changes to occur and watch clients using `HttpClient` react to those changes. Conveniently, I have a router running OpenWRT - an OSS linux-based router operating system. 
