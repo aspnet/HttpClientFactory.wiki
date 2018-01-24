@@ -79,7 +79,9 @@ Using a long-lived `HttpClient`/handler without using `ServicePointManager` will
 
 ### netcore2.X on OSX
 
-I can't get `HttpClient` to see DNS updates on OSX no matter what I do. Still investigating. I suspect that it's unhappy about the TTL=0 that's being set by my server.
+On OSX I cannot get the 'curl' based handler to support DNS updates. I just haven't been able to figure out a way to do it, I have tried clearing the DNS cache locally as well as verifying with `dscacheutil` as well as `nslookup` and chrome.
+
+Using the new managed handler makes handler rotation work to apply DNS changes. You can activate this currently by setting an environment variable, and a few other mechanisms. https://github.com/dotnet/corefx/blob/master/src/System.Net.Http/src/System/Net/Http/HttpClientHandler.cs#L20
 
 
 ## Appendix A: examining dnsmasq
