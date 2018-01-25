@@ -159,3 +159,5 @@ Got answer:
 Name:    test.example.lan
 Address:  192.168.1.104
 ```
+
+I am also aware that some systems don't behave correctly with a DNS TTL of 0sec. Fortunately dnsmasq allows you to configure this. I changed the TTL to 2sec for most of my testing just to be sure.
