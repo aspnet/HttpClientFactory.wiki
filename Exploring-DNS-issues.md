@@ -15,7 +15,11 @@ Here's a summary of my key findings.
 2. If you are on netcoreapp2.1 and Windows you need to use handler rotation.
 3. If you are on netcoreapp2.1 and OSX/Linux, you need to use handler rotation and you need to use the new managed handler. 
 
-It's possible that the behavior I saw with the cURL handler on OSX is just a bug in latest bits. I didn't test 2.0 yet.
+
+**Limitations:**
+- It's possible that the behavior I saw with the cURL handler on OSX is just a bug in latest bits. I didn't test 2.0 yet.
+- It's possible that other settings on `ServicePointManager` might improve the speed of updates on Desktop windows
+- I haven't actually tested Linux yet. 
 
 ## The Experiment
 
