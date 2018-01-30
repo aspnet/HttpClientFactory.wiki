@@ -156,22 +156,22 @@ services.AddHttpClient("github", c =>
 
     c.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json"); // Github API versioning
     c.DefaultRequestHeaders.Add("User-Agent", "HttpClientFactory-Sample"); // Github requires a user-agent
-});
+})
+.AddTypedClient(c => Refit.RestService.For<IGitHubApi>());
 ```
 
 ##### Consumption
 Here we take advantage of Refits ability to accept a `HttpClient` and give it one that `HttpClientFactory` manages.
 ```csharp
-private IHttpClientFactory _httpClientFactory;
+private IGitHubApi _gh;
 
-public HomeController(IHttpClientFactory factory)
+public HomeController(IGitHubApi gh)
 {
-    _httpClientFactory = factory;
+    _gh = gh;
 }
 public async Task<IActionResult> Index()
 {
-    var client = RestService.For<IGitHubApi>(_httpClientFactory.CreateClient("github"));
-    var user = await client.GetUser("glennc");
+    var user = await _gh.GetUser("glennc");
     return View(user);
 }
 ```
