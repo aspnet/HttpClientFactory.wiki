@@ -6,6 +6,8 @@ After some discussion on the community standup, I spent some time trying to test
 
 Here's a summary of my key findings.
 
+**EDIT: originally, I ran into some problems with OSX + curl + LibreSSL, which is not a supported scenario for .NET Core. Using OpenSSL works just fine for DNS updates, but is not reflecting in the graphic/table below.**
+
 ![image](https://user-images.githubusercontent.com/1430011/35354664-970e486e-00ff-11e8-9c0a-92cdd86f24f7.png)
 
 
@@ -13,13 +15,11 @@ Here's a summary of my key findings.
 **Guidance:**
 1. If you are on full framework (net4x) you might as well use the `ServicePointManager` scheme and disable handler rotation. Even after doing this, updates are slow.
 2. If you are on netcoreapp2.1 and Windows you need to use handler rotation.
-3. If you are on netcoreapp2.1 and OSX/Linux, you need to use handler rotation and you need to use the new managed handler. 
+3. If you are on netcoreapp2.1 and OSX/Linux, you need to use handler rotation and you need to use OpenSSL. 
 
 
 **Limitations:**
-- It's possible that the behavior I saw with the cURL handler on OSX is just a bug in latest bits. I didn't test 2.0 yet.
 - It's possible that other settings on `ServicePointManager` might improve the speed of updates on Desktop windows
-- I haven't actually tested Linux yet. 
 
 ## The Experiment
 
@@ -98,7 +98,10 @@ Using a long-lived `HttpClient`/handler without using `ServicePointManager` will
 
 ### netcore2.X on OSX
 
-On OSX I cannot get the 'curl' based handler to support DNS updates. I just haven't been able to figure out a way to do it, I have tried clearing the DNS cache locally as well as verifying with `dscacheutil` as well as `nslookup` and chrome.
+**EDIT:**
+On OSX the 'curl' based handler with OpenSSL just fine with handler rotation.
+
+On OSX I cannot get the 'curl' based handler with LibreSSL to support DNS updates. This is also not a supported scenario. 
 
 Using the new managed handler makes handler rotation work to apply DNS changes. You can activate this currently by setting an environment variable, and a few other mechanisms. https://github.com/dotnet/corefx/blob/master/src/System.Net.Http/src/System/Net/Http/HttpClientHandler.cs#L20
 
