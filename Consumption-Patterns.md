@@ -157,7 +157,7 @@ services.AddHttpClient("github", c =>
     c.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json"); // Github API versioning
     c.DefaultRequestHeaders.Add("User-Agent", "HttpClientFactory-Sample"); // Github requires a user-agent
 })
-.AddTypedClient(c => Refit.RestService.For<IGitHubApi>());
+.AddTypedClient(c => Refit.RestService.For<IGitHubApi>(c));
 ```
 
 ##### Consumption
