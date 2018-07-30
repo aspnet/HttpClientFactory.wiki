@@ -1,1 +1,1 @@
-Docs for this have moved to: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-2.1
+Docs for this have moved to: https://docs.microsoft.com/aspnet/core/fundamentals/http-requests
